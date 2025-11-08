@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,24 +7,36 @@ import {
   TouchableOpacity,
   Image,
   StatusBar,
-  SafeAreaView,
-  Dimensions,
   Animated,
   useWindowDimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+interface LibraryStat {
+  count: string;
+  label: string;
+  icon: string;
+}
+
+interface ServiceCategory {
+  title: string;
+  icon: string;
+  description: string;
+}
+
 
 const ExploreScreen = () => {
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const scrollX = useRef(new Animated.Value(windowWidth)).current;
-  const animationRef = useRef(null);
+  const animationRef = useRef<Animated.CompositeAnimation | null>(null);
 
   // Responsive calculations
-  const isSmallDevice = windowWidth < 375;
-  const isLargeDevice = windowWidth > 414;
-  const isTablet = windowWidth > 768;
+  const isSmallDevice = windowWidth < 375 && windowHeight < 667;
+  const isLargeDevice = windowWidth > 414 && windowHeight > 736;
+  const isTablet = windowWidth > 768 && windowHeight > 1024;
 
   // Responsive font sizes
-  const responsiveFontSize = (baseSize) => {
+  const responsiveFontSize = (baseSize :number) => {
     if (isSmallDevice) return baseSize - 2;
     if (isLargeDevice) return baseSize + 1;
     if (isTablet) return baseSize + 2;
@@ -32,7 +44,7 @@ const ExploreScreen = () => {
   };
 
   // Responsive spacing
-  const responsiveSpacing = (baseSpacing) => {
+  const responsiveSpacing = (baseSpacing :number) => {
     if (isSmallDevice) return baseSpacing * 0.8;
     if (isLargeDevice) return baseSpacing * 1.1;
     if (isTablet) return baseSpacing * 1.3;
@@ -42,13 +54,13 @@ const ExploreScreen = () => {
   // Announcement text
   const announcementText = "*FYBA/BSC/BCOM Book bank selected students list displayed in library. * August Book Review presentation: 7th & 21st *Register your college identity card at library counter for digital log. * Library Membership card available for all classes.";
 
-  const libraryStats = [
+  const libraryStats :LibraryStat[] = [
     { count: '17748', label: 'BOOKS', icon: '📚' },
     { count: '14', label: 'MAGAZINE', icon: '📄' },
     { count: '17', label: 'E-BOOKS', icon: '📱' },
   ];
 
-  const serviceCategories = [
+  const serviceCategories :ServiceCategory[] = [
     {                
       title: 'BOOKS',
       icon: '📖',

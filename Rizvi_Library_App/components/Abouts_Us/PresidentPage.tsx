@@ -16,7 +16,7 @@ export const PresidentMessagePage = () => {
     <ScrollView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerText}>PRESIDENT'S MESSAGE</Text>
+        <Text style={styles.headerText}>PRESIDENT&apos;S MESSAGE</Text>
       </View>
 
       {/* Breadcrumb */}
@@ -24,7 +24,7 @@ export const PresidentMessagePage = () => {
         <Text style={styles.breadcrumbText}>
           <Text style={styles.breadcrumbGray}>Homepage</Text>
           <Text> / </Text>
-          <Text style={styles.breadcrumbCyan}>President's Message</Text>
+          <Text style={styles.breadcrumbCyan}>President&apos;s Message</Text>
         </Text>
       </View>
 
@@ -81,7 +81,7 @@ export const PresidentMessagePage = () => {
 
               <Text style={styles.paragraph}>
                 Our education society is committed to providing you with an outstanding education 
-                that is current, relevant, and meaningful in today's dynamic and rapidly changing 
+                that is current, relevant, and meaningful in today&apos;s dynamic and rapidly changing 
                 global marketplace.
               </Text>
 

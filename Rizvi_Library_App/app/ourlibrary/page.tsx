@@ -1,7 +1,7 @@
 
-import AboutUsPage from '@/components/Abouts_Us/OurLibrary';
+import {AboutUsPage} from '@/components/Abouts_Us/OurLibrary';
 import Footer from '@/components/layout/footer';
-import Header from '@/components/layout/navbar';
+import Header from '@/components/layout/menuSidebar';
 import React, { useState } from 'react';
 import { useRouter } from "expo-router";
 import { View, StyleSheet, ScrollView } from 'react-native';

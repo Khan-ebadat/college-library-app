@@ -9,12 +9,37 @@ import {
   ScrollView,
 } from 'react-native';
 
-const Header = ({ activeTab, setActiveTab, onNavigate }) => {
+interface HeaderProps {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+  onNavigate: (routeName: string) => void;
+}
+
+interface NavigationItem {
+  id: string;
+  label: string;
+  route?: string;
+  submenu?: SubmenuItem[];
+}
+interface SubmenuItem {
+  id: string;
+  label: string;
+  route?: string;
+  submenu?: NestedSubmenuItem[];
+}
+interface NestedSubmenuItem {
+  id: string;
+  label: string;
+  route?: string;
+}
+
+
+const Header = ({ activeTab, setActiveTab, onNavigate } :HeaderProps) => {
   const [menuVisible, setMenuVisible] = useState(false);
-  const [expandedItem, setExpandedItem] = useState(null);
-  const [expandedSubItem, setExpandedSubItem] = useState(null);
+  const [expandedItem, setExpandedItem] = useState<string | null>(null);
+  const [expandedSubItem, setExpandedSubItem] = useState<string | null>(null);
   
-  const navigationItems = [
+  const navigationItems :NavigationItem[] = [
     { id: 'HOME', label: 'HOME', route: '/' },
     {
       id: 'ABOUT_US',
@@ -38,12 +63,12 @@ const Header = ({ activeTab, setActiveTab, onNavigate }) => {
           id: 'e-resources', 
           label: 'E-Resources',
           submenu: [
-            { id: 'nlist', label: 'NLIST', route: 'NLIST' },
-            { id: 'ndl', label: 'NDL', route: 'NDL' },
-            { id: 'delnet', label: 'DELNET', route: 'DELNET' },
-            { id: 'international-journal', label: 'International Journal of Research', route: 'InternationalJournal' },
-            { id: 'american-library', label: 'The American Library: Dosti House', route: 'AmericanLibrary' },
-            { id: 'ig-library', label: 'IG Library', route: '/user' },
+            { id: 'nlist', label: 'NLIST', route: 'https://nlist.inflibnet.ac.in/' },
+            { id: 'ndl', label: 'NDL', route: 'https://ndl.iitkgp.ac.in/' },
+            { id: 'delnet', label: 'DELNET', route: 'https://www.delnet.in/' },
+            { id: 'international-journal', label: 'International Journal of Research', route: 'https://internationaljournalofresearch.co.in/journal-issues' },
+            { id: 'american-library', label: 'The American Library: Dosti House', route: 'https://americanspacesindia.on.worldcat.org/discovery' },
+            { id: 'ig-library', label: 'IG Library', route: 'https://portal.igpublish.com/' },
             { id: 'useful-links', label: 'Useful Links', route: '/userfulllinks/page' },
           ]
         },
@@ -61,14 +86,14 @@ const Header = ({ activeTab, setActiveTab, onNavigate }) => {
         { id: 'book-review', label: 'Book Review', route: '/bookreview/page' },
       ],
     },
-    { id: 'WEB_OPAC', label: 'WEB OPAC', route: 'WebOpac' },
-    { id: 'E_CONTENT', label: 'E-CONTENT', route: 'EContent' },
+    { id: 'WEB_OPAC', label: 'WEB OPAC', route: 'http://49.248.73.38/w27/' },
+    { id: 'E_CONTENT', label: 'E-CONTENT', route: 'econtent/page' },
     {
       id: 'SWAYAM',
       label: 'SWAYAM',
       submenu: [
-        { id: 'swayam-nptel', label: 'Swayam - NPTEL', route: 'SwayamNPTEL' },
-        { id: 'registration', label: 'Registration', route: 'Registration' },
+        { id: 'swayam-nptel', label: 'Swayam - NPTEL', route: 'https://www.rizvicollege.edu.in/swayam.html' },
+        { id: 'registration', label: 'Registration', route: 'https://www.librarydrdl.com/pdf/SWAYAM%20REGISTRATION%20PROCEDURE.pdf' },
       ],
     },
     {
@@ -79,27 +104,34 @@ const Header = ({ activeTab, setActiveTab, onNavigate }) => {
         { id: 'photos', label: 'Photos', route: '/galleryphoto/page' },
       ],
     },
-    { id: 'RESOURCE_CENTER', label: 'RESOURCE CENTER', route: 'ResourceCenter' },
+    { id: 'RESOURCE_CENTER', label: 'RESOURCE CENTER', route: 'https://www.librarydrdl.com/pdf/Special.pdf' },
   ];
 
-  const handleMenuItemPress = (item) => {
-    if (item.submenu) {
-      // Toggle submenu expansion
-      setExpandedItem(expandedItem === item.id ? null : item.id);
-      setExpandedSubItem(null); // Reset nested submenu when toggling parent
-    } else {
-      // Navigate to the route
-      setActiveTab(item.id);
-      if (onNavigate) {
-        onNavigate(item.route);
+  interface MenuItemWithSubmenu {
+    id: string;
+    label: string;
+    route?: string;
+    submenu?: NavigationItem[];
+  }
+
+  const handleMenuItemPress = (item: MenuItemWithSubmenu): void => {
+      if (item.submenu) {
+        // Toggle submenu expansion
+        setExpandedItem(expandedItem === item.id ? null : item.id);
+        setExpandedSubItem(null); // Reset nested submenu when toggling parent
+      } else {
+        // Navigate to the route
+        setActiveTab(item.id);
+        if (onNavigate) {
+          onNavigate(item.route || ''); // Provide a default value if route is undefined
+        }
+        setMenuVisible(false);
+        setExpandedItem(null);
+        setExpandedSubItem(null);
       }
-      setMenuVisible(false);
-      setExpandedItem(null);
-      setExpandedSubItem(null);
-    }
   };
 
-  const handleSubmenuItemPress = (parentId, subItem) => {
+  const handleSubmenuItemPress = (parentId: string, subItem: NavigationItem): void => {
     if (subItem.submenu) {
       // Toggle nested submenu
       setExpandedSubItem(expandedSubItem === subItem.id ? null : subItem.id);
@@ -107,7 +139,7 @@ const Header = ({ activeTab, setActiveTab, onNavigate }) => {
       // Navigate to the route
       setActiveTab(`${parentId}_${subItem.id}`);
       if (onNavigate) {
-        onNavigate(subItem.route);
+        onNavigate(subItem.route || ''); // Provide a default value if route is undefined
       }
       setMenuVisible(false);
       setExpandedItem(null);
@@ -115,10 +147,10 @@ const Header = ({ activeTab, setActiveTab, onNavigate }) => {
     }
   };
 
-  const handleNestedSubmenuItemPress = (parentId, subParentId, nestedItem) => {
+  const handleNestedSubmenuItemPress = (parentId: string, subParentId: string, nestedItem: NestedSubmenuItem): void => {
     setActiveTab(`${parentId}_${subParentId}_${nestedItem.id}`);
     if (onNavigate) {
-      onNavigate(nestedItem.route);
+      onNavigate(nestedItem.route || ''); // Provide a default value if route is undefined
     }
     setMenuVisible(false);
     setExpandedItem(null);

@@ -9,6 +9,12 @@ import {
   SafeAreaView,
 } from 'react-native';
 
+interface Article {
+  title: string;
+  source: string;
+  date: string;
+}
+
 const NewspaperArticles = () => {
   const [isExpanded, setIsExpanded] = useState(true);
 
@@ -16,7 +22,7 @@ const NewspaperArticles = () => {
     setIsExpanded(prev => !prev);
   };
 
-  const handleArticlePress = (url) => {
+  const handleArticlePress = (url :string) => {
     if (url && url !== '#') {
       Linking.openURL(url).catch(err => 
         console.error('Error opening URL:', err)
@@ -25,7 +31,7 @@ const NewspaperArticles = () => {
   };
 
   // Newspaper Articles Data
-  const articlesData = [
+  const articlesData :Article[] = [
     { title: 'Artificial Intelligence & Education', source: 'Hindustan Times', date: '11.04.2025' },
     { title: 'Vibe Coding', source: 'The Hindu', date: '01.4.2025' },
     { title: 'Third Language', source: 'The Hindu', date: '01.4.2025' },
@@ -78,7 +84,7 @@ const NewspaperArticles = () => {
     { title: 'E-Commerce', source: '30.12.2019, Hindustan, Times', date: '' },
   ];
 
-  const renderArticleItem = (article, index) => (
+  const renderArticleItem = (article :Article, index :number) => (
     <TouchableOpacity
       key={index}
       style={styles.articleItem}

@@ -1,11 +1,11 @@
 
 
 import Footer from '@/components/layout/footer';
-import Header from '@/components/layout/navbar';
+import Header from '@/components/layout/menuSidebar';
 import React, { useState } from 'react';
 import { useRouter } from "expo-router";
 import { View, StyleSheet, ScrollView } from 'react-native';
-import PresidentMessagePage from '@/components/Abouts_Us/PresidentPage';
+import {PresidentMessagePage} from '@/components/Abouts_Us/PresidentPage';
 
 function Index() {
   const router = useRouter();

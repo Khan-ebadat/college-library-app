@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useCallback } from 'react';
 import {
   View,
   Text,
@@ -7,10 +7,19 @@ import {
   TouchableOpacity,
   Image,
   Linking,
-  SafeAreaView,
-  Dimensions,
   useWindowDimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+interface Book {
+  id: number;
+  title: string;
+  subtitle?: string;
+  author?: string;
+  edition?: string;
+  image: string;
+  url: string;
+}
 
 const BookReview = () => {
   const { width, height } = useWindowDimensions();
@@ -34,7 +43,7 @@ const BookReview = () => {
   const itemWidth = (width - (styles.content.paddingHorizontal * 2 + (columns - 1) * styles.bookItem.marginRight)) / columns;
   
   // Responsive font sizes
-  const responsiveFontSize = (baseSize) => {
+  const responsiveFontSize = (baseSize :number) => {
     if (isSmallDevice) return baseSize - 1;
     if (isLargeDevice) return baseSize + 1;
     if (isTablet) return baseSize + 2;
@@ -42,7 +51,7 @@ const BookReview = () => {
   };
 
   // Updated books data with actual book titles
-  const booksData = [
+  const booksData :Book[] = [
     {
       id: 1,
       title: 'THE POWER OF YOUR SUBCONSCIOUS MIND',
@@ -134,7 +143,7 @@ const BookReview = () => {
     },
   ];
 
-  const handleBookPress = useCallback((book) => {
+  const handleBookPress = useCallback((book :Book) => {
     if (book.url && book.url !== '#') {
       Linking.openURL(book.url).catch(err => 
         console.error('Error opening book URL:', err)
@@ -145,7 +154,7 @@ const BookReview = () => {
     }
   }, []);
 
-  const renderBookItem = useCallback((book) => {
+  const renderBookItem = useCallback((book :Book) => {
     const dynamicStyles = {
       bookItem: {
         width: itemWidth,
@@ -153,7 +162,6 @@ const BookReview = () => {
         marginRight: (booksData.indexOf(book) + 1) % columns === 0 ? 0 : styles.bookItem.marginRight,
       },
       bookImageContainer: {
-        width: '100%',
         height: itemWidth * 1.5, // Maintain 2:3 aspect ratio for book covers
       },
       bookTitle: {

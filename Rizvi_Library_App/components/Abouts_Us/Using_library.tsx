@@ -76,7 +76,7 @@ const UsingTheLibrary = () => {
   );
 };
 
-const BulletPoint = ({ text }) => (
+const BulletPoint = ({ text } :{text :string}) => (
   <View style={styles.bulletContainer}>
     <Text style={styles.bullet}>•</Text>
     <Text style={styles.bulletText}>{text}</Text>

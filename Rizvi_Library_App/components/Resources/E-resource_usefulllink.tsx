@@ -8,12 +8,17 @@ import {
   Linking,
 } from 'react-native';
 
+type Data = {
+  name: string;
+  link: string;
+};
+
 const UsefulLinksScreen = () => {
-  const openLink = (url) => {
+  const openLink = (url :string) => {
     Linking.openURL(url).catch(err => console.error('Failed to open URL:', err));
   };
 
-  const thesisData = [
+  const thesisData :Data[] = [
     { name: 'Shodhganga', link: 'http://shodhganga.inflibnet.ac.in/' },
     { name: 'Shodhgangotri', link: 'http://shodhgangotri.inflibnet.ac.in/' },
     { name: 'Indian Catalogue of Thesis', link: 'https://indcat.inflibnet.ac.in/https://w.sibi.edu/thesis' },
@@ -21,13 +26,13 @@ const UsefulLinksScreen = () => {
     { name: 'Open Access Theses & Dissertations', link: 'https://oatd.org/' },
   ];
 
-  const moocsData = [
+  const moocsData :Data[] = [
     { name: 'Swayam', link: 'https://swayam.gov.in/' },
     { name: 'Future learn', link: 'https://www.futurelearn.ac.in' },
     { name: 'Khan Academy', link: 'www.khanacademy.org' },
   ];
 
-  const competitiveExamsData = [
+  const competitiveExamsData :Data[] = [
     { name: 'UPSC', link: 'http://usc.rlmit.org.in/psc-tnpsc.html' },
     { name: 'UPSC 2', link: 'https://www.rlmit.org/mdu-cbe/' },
     { name: 'UPSC 3', link: 'https://www.cgeprojects.ac.in/' },
@@ -35,7 +40,7 @@ const UsefulLinksScreen = () => {
     { name: 'The Institute of Chartered Accountants of India', link: 'www.icai.org' },
   ];
 
-  const educationData = [
+  const educationData :Data[] = [
     { name: 'University Grants Commission (UGC)', link: 'https://www.ugc.ac.in' },
     { name: 'Study Abroad', link: 'https://www.studyabroad.com' },
     { name: 'Directorate of career universities', link: 'https://www.tncdu.ac.in/' },
@@ -48,7 +53,7 @@ const UsefulLinksScreen = () => {
     { name: 'Manomond', link: 'https://web/conic.ac.center.com/' },
   ];
 
-  const booksData = [
+  const booksData :Data[] = [
     { name: 'Gutenberg Books', link: 'www.gutenberg.org' },
     { name: 'Digital Literacy Learning Resources', link: 'https://www.edtechlatinprises.com' },
     { name: 'Directory of Open Access Journals', link: 'https://doaj.org' },
@@ -58,7 +63,7 @@ const UsefulLinksScreen = () => {
     { name: 'E Bud Reader/ TBK71B0N1', link: 'https://open.washington.fb/ebook.map' },
   ];
 
-  const otherLinksData = [
+  const otherLinksData :Data[] = [
     { name: 'Employment Bureau India', link: 'https://www.drslstejobs.gov.in' },
     { name: 'TnPrivatejobs', link: 'https://tnprivatejobs.com' },
     { name: 'Academic Earth', link: 'www.academicearth.org' },
@@ -74,7 +79,7 @@ const UsefulLinksScreen = () => {
     { name: 'Jobs & Careers', link: 'https://www.nelleifohr.com/careers' },
   ];
 
-  const renderSection = (title, data) => (
+  const renderSection = (title :string, data :Data[]) => (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
       <View style={styles.table}>
@@ -83,7 +88,7 @@ const UsefulLinksScreen = () => {
           <Text style={[styles.headerCell, styles.flex2]}>SUBJECTS</Text>
           <Text style={[styles.headerCell, styles.flex2]}>LINK</Text>
         </View>
-        {data.map((item, index) => (
+        {data.map((item :Data, index :number) => (
           <View key={index} style={styles.tableRow}>
             <Text style={styles.cell}>{index + 1}</Text>
             <Text style={[styles.cell, styles.flex2]}>{item.name}</Text>

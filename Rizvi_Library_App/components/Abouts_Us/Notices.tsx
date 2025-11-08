@@ -3,16 +3,21 @@ import {
   View,
   Text,
   StyleSheet,
-  useWindowDimensions,
+  // useWindowDimensions,
   ScrollView,
   TouchableOpacity,
   Linking,
   Alert,
 } from 'react-native';
 
+type NoticeItem = {
+  date: string;
+  pdf: string;
+};
+
 export const NoticesPage = () => {
-  const { width } = useWindowDimensions();
-  const isTablet = width > 768;
+  // const { width } = useWindowDimensions();
+  // const isTablet = width > 768;
 
   // Function to handle PDF opening
   const handleOpenPDF = (pdfUrl: string, noticeTitle: string) => {
@@ -26,7 +31,7 @@ export const NoticesPage = () => {
   };
 
   // Notice data (you can replace with your real URLs)
-  const notices = [
+  const notices :NoticeItem[] = [
     { date: '13-10-2025', pdf: '' },
     { date: '11-09-2025', pdf: '' },
     { date: '09-09-2025', pdf: '' },

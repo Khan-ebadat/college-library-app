@@ -6,20 +6,49 @@ import {
   ScrollView,
   TouchableOpacity,
   Linking,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import type { JSX } from 'react';
+
+type ExpandedSections = {
+    [key: string]: boolean;
+};
+
+type SubjectTitles = string[];
+
+// A generic type for structures where keys map to either string arrays or another nested object
+type NestedSubjectMap = {
+  [key: string]: SubjectTitles | NestedSubjectMap;
+};
+
+interface CourseDetails {
+  instructor: string;
+  subjects: NestedSubjectMap;
+}
+
+// A flexible type that covers both junior and degree college data structures
+type CollegeDataStructure = {
+  [departmentName: string]: CourseDetails;
+};
+
+interface CourseSectionProps {
+  courseName: string;
+  courseData: CourseDetails;
+  sectionPrefix: string;
+}
+
 
 const OnlineTeaching = () => {
-  const [expandedSections, setExpandedSections] = useState({});
+  const [expandedSections, setExpandedSections] = useState<ExpandedSections>({});
 
-  const toggleSection = (sectionKey) => {
+  const toggleSection = (sectionKey :string) :void => {
     setExpandedSections(prev => ({
       ...prev,
       [sectionKey]: !prev[sectionKey]
     }));
   };
 
-  const handleLinkPress = (url) => {
+  const handleLinkPress = (url :string) => {
     if (url && url !== '#') {
       Linking.openURL(url).catch(err => 
         console.error('Error opening URL:', err)
@@ -28,7 +57,7 @@ const OnlineTeaching = () => {
   };
 
   // Define teaching content data structure
-  const degreeCollegeData = {
+  const degreeCollegeData :CollegeDataStructure = {
     'AEC (ABILITY ENHANCEMENT COURSE)': {
       instructor: 'DR. ANSARPASHA SHAIKH',
       subjects: {
@@ -109,7 +138,7 @@ const OnlineTeaching = () => {
     }
   };
 
-  const juniorCollegeData = {
+  const juniorCollegeData :CollegeDataStructure= {
     'HINDI': {
       instructor: 'MR. ASHOK KUMAR SINGH',
       subjects: {
@@ -120,7 +149,7 @@ const OnlineTeaching = () => {
     }
   };
 
-  const renderLectureItem = (lecture, index) => (
+  const renderLectureItem = (lecture: string, index: number): JSX.Element => (
     <TouchableOpacity
       key={index}
       style={styles.lectureItem}
@@ -131,7 +160,7 @@ const OnlineTeaching = () => {
     </TouchableOpacity>
   );
 
-  const renderSubtopics = (subtopics, parentKey) => {
+  const renderSubtopics = (subtopics :NestedSubjectMap, parentKey :string) => {
     return Object.entries(subtopics).map(([topicName, lectures]) => (
       <View key={topicName} style={styles.subtopicSection}>
         <TouchableOpacity
@@ -153,7 +182,7 @@ const OnlineTeaching = () => {
     ));
   };
 
-  const renderCourseSection = (courseName, courseData, sectionPrefix) => {
+  const renderCourseSection = ({ courseName, courseData, sectionPrefix }: CourseSectionProps) => {
     const sectionKey = `${sectionPrefix}-${courseName}`;
     
     return (
@@ -228,7 +257,7 @@ const OnlineTeaching = () => {
             {expandedSections['degree-college'] && (
               <View style={styles.mainSectionContent}>
                 {Object.entries(degreeCollegeData).map(([courseName, courseData]) => 
-                  renderCourseSection(courseName, courseData, 'degree')
+                  renderCourseSection({ courseName, courseData, sectionPrefix: 'degree' })
                 )}
               </View>
             )}
@@ -246,7 +275,7 @@ const OnlineTeaching = () => {
             {expandedSections['junior-college'] && (
               <View style={styles.mainSectionContent}>
                 {Object.entries(juniorCollegeData).map(([courseName, courseData]) => 
-                  renderCourseSection(courseName, courseData, 'junior')
+                  renderCourseSection({ courseName, courseData, sectionPrefix: 'junior' })
                 )}
               </View>
             )}

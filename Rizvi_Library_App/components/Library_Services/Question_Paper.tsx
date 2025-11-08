@@ -6,27 +6,37 @@ import {
   ScrollView,
   TouchableOpacity,
   Linking,
-  SafeAreaView,
 } from 'react-native';
+import type { JSX } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+type PaperItem = string[];
+type StreamPapers = {
+  [streamName: string]: PaperItem
+}
+
+type QuestionPapersData = {
+  [key: string]: StreamPapers | PaperItem
+}
 
 const QuestionPapers = () => {
-  const [expandedSections, setExpandedSections] = useState({});
+  const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({});
 
-  const toggleSection = (sectionKey) => {
+  const toggleSection = (sectionKey: string) => {
     setExpandedSections(prev => ({
       ...prev,
       [sectionKey]: !prev[sectionKey]
     }));
   };
 
-  const handleDownload = (url) => {
+  const handleDownload = (url :string) => {
     Linking.openURL(url).catch(err => 
       console.error('Error opening URL:', err)
     );
   };
 
   // Define question papers data structure
-  const questionPapersData = {
+  const questionPapersData :QuestionPapersData = {
     'Class 11': {
       'ARTS': [
         '11TH ARTS ANNUAL EXAM MARCH 2025',
@@ -128,7 +138,7 @@ const QuestionPapers = () => {
   };
 
   // Self Finance Papers Section Data
-  const selfFinanceCourses = {
+  const selfFinanceCourses :QuestionPapersData = {
     'Class First Year': {
       'BAF': [
         'FYBAF NEP SEM 2 APRIL 2025',
@@ -191,7 +201,7 @@ const QuestionPapers = () => {
     },
   };
 
-  const renderPaperItem = (paper, index) => (
+  const renderPaperItem = (paper :any, index :number) => (
     <TouchableOpacity
       key={index}
       style={styles.paperItem}
@@ -202,7 +212,11 @@ const QuestionPapers = () => {
     </TouchableOpacity>
   );
 
-  const renderSection = (sectionName, sectionKey, data) => (
+  const renderSection = (
+    sectionName: string,
+    sectionKey: string,
+    data: PaperItem | StreamPapers
+  ): JSX.Element => (
     <View key={sectionKey} style={styles.classSection}>
       <TouchableOpacity
         style={styles.classHeader}
@@ -215,13 +229,13 @@ const QuestionPapers = () => {
           {/* Check if data is an array (like FYBA) or an object (like Class 11 with streams) */}
           {Array.isArray(data) ? (
             data.length > 0 ? (
-              data.map((paper, index) => renderPaperItem(paper, index))
+              data.map((paper: string, index: number) => renderPaperItem(paper, index))
             ) : (
               <Text style={styles.noPapers}>No papers available yet</Text>
             )
           ) : (
             // Handle nested structure (like Class 11 -> ARTS/SCIENCE/COMMERCE)
-            Object.entries(data).map(([streamName, papers]) => (
+            Object.entries(data).map(([streamName, papers]: [string, PaperItem]) => (
               <View key={streamName} style={styles.streamSection}>
                 <TouchableOpacity
                   style={styles.streamHeader}
@@ -232,7 +246,7 @@ const QuestionPapers = () => {
                 {expandedSections[`${sectionKey}-${streamName}`] && (
                   <View style={styles.streamPapersContainer}>
                     {papers && papers.length > 0 ? (
-                      papers.map((paper, index) => renderPaperItem(paper, index))
+                      papers.map((paper: string, index: number) => renderPaperItem(paper, index))
                     ) : (
                       <Text style={styles.noPapers}>No papers available yet</Text>
                     )}

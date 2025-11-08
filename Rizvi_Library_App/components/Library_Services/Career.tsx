@@ -10,6 +10,11 @@ import {
   SafeAreaView,
 } from 'react-native';
 
+interface Category {
+  title: string;
+  hasNew: boolean;
+}
+
 const CareersEmploymentNews = () => {
   const [isExpanded, setIsExpanded] = useState(true);
 
@@ -17,7 +22,7 @@ const CareersEmploymentNews = () => {
     setIsExpanded(prev => !prev);
   };
 
-  const handleCategoryPress = (url) => {
+  const handleCategoryPress = (url :string) => {
     if (url && url !== '#') {
       Linking.openURL(url).catch(err => 
         console.error('Error opening URL:', err)
@@ -26,7 +31,7 @@ const CareersEmploymentNews = () => {
   };
 
   // Categories Data - organized as shown in the image
-  const categoriesData = [
+  const categoriesData :Category[] = [
     { title: 'ACTUARIAL SCIENCE', hasNew: false },
     { title: 'AIR SPORTS', hasNew: false },
     { title: 'ADVERTISING', hasNew: false },
@@ -92,7 +97,7 @@ const CareersEmploymentNews = () => {
     { title: 'UPSC PREPARATION PRESENTATION', hasNew: false },
   ];
 
-  const renderCategoryItem = (category, index) => (
+  const renderCategoryItem = (category :any, index :number) => (
     <TouchableOpacity
       key={index}
       style={styles.categoryItem}

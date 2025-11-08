@@ -13,18 +13,35 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+interface Photo {
+  id: number;
+  title: string;
+  image: string;
+  date: string;
+  location: string;
+  speaker?: string;
+}
+type PhotoCategory = {
+  id: string;
+  title: string;
+  photos: Photo[];
+};
+type ExpandedSections = {
+    [key: string]: boolean;
+  };
+
 const Photos = () => {
   const { width: windowWidth } = useWindowDimensions();
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImage, setSelectedImage] = useState<Photo | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
-  const [expandedSections, setExpandedSections] = useState({
+  const [expandedSections, setExpandedSections] = useState<ExpandedSections>({
     inauguration: true,
     events: false,
     workshops: false,
   });
 
   // Grouped photos data based on your image
-  const photoCategories = [
+  const photoCategories :PhotoCategory[] = [
     {
       id: 'inauguration',
       title: 'Inauguration Ceremony of Dr. Rizvi Digital Library',
@@ -109,14 +126,15 @@ const Photos = () => {
     }
   ];
 
-  const toggleSection = (sectionId) => {
+  
+  const toggleSection = (sectionId: string): void => {
     setExpandedSections(prev => ({
       ...prev,
       [sectionId]: !prev[sectionId]
     }));
   };
 
-  const handleImagePress = (photo) => {
+  const handleImagePress = (photo :Photo) => {
     setSelectedImage(photo);
     setModalVisible(true);
   };
@@ -136,7 +154,7 @@ const Photos = () => {
   const columns = getColumns();
   const itemWidth = (windowWidth - 40) / columns;
 
-  const renderPhotoItem = (photo) => (
+  const renderPhotoItem = (photo :Photo) => (
     <TouchableOpacity
       key={photo.id}
       style={[styles.photoItem, { width: itemWidth }]}
@@ -171,7 +189,7 @@ const Photos = () => {
     </TouchableOpacity>
   );
 
-  const renderSection = (category) => {
+  const renderSection = (category: PhotoCategory) => {
     const isExpanded = expandedSections[category.id];
     
     return (
@@ -192,7 +210,7 @@ const Photos = () => {
         {isExpanded && (
           <Animated.View style={styles.sectionContent}>
             <View style={styles.photosGrid}>
-              {category.photos.map(photo => renderPhotoItem(photo))}
+              {category.photos.map((photo: Photo) => renderPhotoItem(photo))}
             </View>
           </Animated.View>
         )}

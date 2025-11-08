@@ -16,7 +16,7 @@ export const DirectorMessagePage = () => {
     <ScrollView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerText}>DIRECTOR'S MESSAGE</Text>
+        <Text style={styles.headerText}>DIRECTOR&apos;S MESSAGE</Text>
       </View>
 
       {/* Breadcrumb */}
@@ -24,7 +24,7 @@ export const DirectorMessagePage = () => {
         <Text style={styles.breadcrumbText}>
           <Text style={styles.breadcrumbGray}>Homepage</Text>
           <Text> / </Text>
-          <Text style={styles.breadcrumbCyan}>Director's Message</Text>
+          <Text style={styles.breadcrumbCyan}>Director&apos;s Message</Text>
         </Text>
       </View>
 
@@ -59,7 +59,7 @@ export const DirectorMessagePage = () => {
               </Text>
 
               <Text style={styles.paragraph}>
-                Adhering actively to our motto, "Graduate, Humane and Spiritual" and following 
+                Adhering actively to our motto, &quot;Graduate, Humane and Spiritual&quot; and following 
                 the words of guidance of our chief patron, Dr. A. H. Rizvi, we strive to create 
                 citizens who are able to face challenges of the contemporary world.
               </Text>

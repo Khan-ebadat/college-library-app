@@ -24,7 +24,7 @@ const LatestBooksScreen = () => {
     setIsExpanded(!isExpanded);
   };
 
-  const handleBookPress = (url) => {
+  const handleBookPress = (url :string) => {
     if (url && url !== '#') {
       Linking.openURL(url).catch(err => 
         console.error('Error opening URL:', err)
@@ -184,6 +184,9 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#e0e0e0',
     alignItems: 'center',
+  },
+  contentBox: {
+    width: '100%',
   },
   listItem: {
     flexDirection: 'row',
