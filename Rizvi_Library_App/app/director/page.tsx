@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { useRouter } from "expo-router";
 import { View, StyleSheet, ScrollView } from 'react-native';
 import {PresidentMessagePage} from '@/components/Abouts_Us/PresidentPage';
+import DirectorMessagePage from '@/components/Abouts_Us/DirectorsPage';
 
 function Index() {
   const router = useRouter();
@@ -22,7 +23,7 @@ function Index() {
         contentContainerStyle={styles.scrollContentContainer}
       >
       <Header activeTab={activeTab} setActiveTab={setActiveTab} onNavigate={handleNavigation}/>
-        <PresidentMessagePage/>
+        <DirectorMessagePage/>
         <Footer/>
       </ScrollView>
     </View>
