@@ -159,7 +159,7 @@ const EContentScreen: React.FC = () => {
     chemistry: [
       {
         title: 'DR.MUJEEB CHAWDHARE: Electronics States and Terms',
-        course: 'TYISC',
+        course: 'TYBSC',
         url: '#'
       }
     ]
