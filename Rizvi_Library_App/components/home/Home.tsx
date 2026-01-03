@@ -5,62 +5,30 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Image,
   StatusBar,
   Animated,
-  useWindowDimensions,
+  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 
-interface LibraryStat {
-  count: string;
-  label: string;
-  icon: string;
-}
+const { width, height } = Dimensions.get('window');
 
 interface ServiceCategory {
-  title: string;
   icon: string;
+  title: string;
   description: string;
 }
 
-
 const ExploreScreen = () => {
-  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
-  const scrollX = useRef(new Animated.Value(windowWidth)).current;
-  const animationRef = useRef<Animated.CompositeAnimation | null>(null);
+  const scrollX = useRef(new Animated.Value(width)).current;
+  const floatAnim = useRef(new Animated.Value(0)).current;
+  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const glowAnim = useRef(new Animated.Value(0)).current;
 
-  // Responsive calculations
-  const isSmallDevice = windowWidth < 375 && windowHeight < 667;
-  const isLargeDevice = windowWidth > 414 && windowHeight > 736;
-  const isTablet = windowWidth > 768 && windowHeight > 1024;
+  const announcementText = "* FYBA/BSC/BCOM Book bank selected students list displayed in library. * August Book Review presentation: 7th & 21st * Register your college identity card at library counter for digital log. * Library Membership card available for all classes.";
 
-  // Responsive font sizes
-  const responsiveFontSize = (baseSize :number) => {
-    if (isSmallDevice) return baseSize - 2;
-    if (isLargeDevice) return baseSize + 1;
-    if (isTablet) return baseSize + 2;
-    return baseSize;
-  };
-
-  // Responsive spacing
-  const responsiveSpacing = (baseSpacing :number) => {
-    if (isSmallDevice) return baseSpacing * 0.8;
-    if (isLargeDevice) return baseSpacing * 1.1;
-    if (isTablet) return baseSpacing * 1.3;
-    return baseSpacing;
-  };
-
-  // Announcement text
-  const announcementText = "*FYBA/BSC/BCOM Book bank selected students list displayed in library. * August Book Review presentation: 7th & 21st *Register your college identity card at library counter for digital log. * Library Membership card available for all classes.";
-
-  const libraryStats :LibraryStat[] = [
-    { count: '17748', label: 'BOOKS', icon: '📚' },
-    { count: '14', label: 'MAGAZINE', icon: '📄' },
-    { count: '17', label: 'E-BOOKS', icon: '📱' },
-  ];
-
-  const serviceCategories :ServiceCategory[] = [
+  const serviceCategories: ServiceCategory[] = [
     {                
       title: 'BOOKS',
       icon: '📖',
@@ -93,29 +61,70 @@ const ExploreScreen = () => {
     },
   ];
 
-  // Calculate responsive columns for services
-  const getServiceColumns = () => {
-    if (isTablet) return 3;
-    if (isSmallDevice) return 1;
-    return 2;
-  };
+  // Floating animation for book icon
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(floatAnim, {
+          toValue: -10,
+          duration: 2000,
+          useNativeDriver: true,
+        }),
+        Animated.timing(floatAnim, {
+          toValue: 0,
+          duration: 2000,
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+  }, [floatAnim]);
 
-  const serviceColumns = getServiceColumns();
-  const serviceCardWidth = (windowWidth - responsiveSpacing(60)) / serviceColumns;
+  // Pulse animation
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 1.1,
+          duration: 1500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: 1500,
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+  }, [pulseAnim]);
 
-  // Animation effect for scrolling text
+  // Glow animation
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(glowAnim, {
+          toValue: 1,
+          duration: 2000,
+          useNativeDriver: false,
+        }),
+        Animated.timing(glowAnim, {
+          toValue: 0,
+          duration: 2000,
+          useNativeDriver: false,
+        }),
+      ])
+    ).start();
+  }, [glowAnim]);
+
+  // Announcement scroll animation
   useEffect(() => {
     const startAnimation = () => {
-      // Reset position to start from right
-      scrollX.setValue(windowWidth);
+      scrollX.setValue(width);
       
-      animationRef.current = Animated.timing(scrollX, {
-        toValue: -announcementText.length * 8,
+      Animated.timing(scrollX, {
+        toValue: -announcementText.length * 10,
         duration: 50000,
         useNativeDriver: true,
-      });
-
-      animationRef.current.start(({ finished }) => {
+      }).start(({ finished }) => {
         if (finished) {
           startAnimation();
         }
@@ -123,252 +132,152 @@ const ExploreScreen = () => {
     };
 
     startAnimation();
-
-    return () => {
-      if (animationRef.current) {
-        animationRef.current.stop();
-      }
-    };
-  }, [scrollX, announcementText.length, windowWidth]);
-
-  const renderAnnouncementBar = () => (
-    <View style={[
-      styles.announcementContainer,
-      { height: responsiveSpacing(40) }
-    ]}>
-      <View style={styles.announcementWrapper}>
-        <Animated.Text
-          numberOfLines={1}
-          style={[
-            styles.announcementText,
-            {
-              transform: [{ translateX: scrollX }],
-              fontSize: responsiveFontSize(14),
-            },
-          ]}
-        >
-          {announcementText}
-        </Animated.Text>
-      </View>
-    </View>
-  );
-
-  const renderHeroSection = () => (
-    <View style={[
-      styles.heroSection,
-      { height: isSmallDevice ? 200 : 250 }
-    ]}>
-      <Image
-        source={require('../../assets/images/libraryimage.jpg')}
-        style={styles.heroImage}
-        resizeMode="cover"
-        onError={(error) => console.log('Hero image load error:', error.nativeEvent.error)}
-      />
-      <View style={styles.heroOverlay}>
-        <TouchableOpacity style={[
-          styles.specialFeaturesButton,
-          {
-            paddingHorizontal: responsiveSpacing(15),
-            paddingVertical: responsiveSpacing(10),
-          }
-        ]} activeOpacity={0.8}>
-          <Text style={[
-            styles.specialFeaturesText,
-            { fontSize: responsiveFontSize(12) }
-          ]}>
-            Special features of library
-          </Text>
-          <Text style={[
-            styles.knowYourLibrary,
-            { fontSize: responsiveFontSize(10) }
-          ]}>
-            KNOW YOUR LIBRARY
-          </Text>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
-
-  const renderStats = () => (
-    <View style={[
-      styles.statsContainer,
-      {
-        paddingVertical: responsiveSpacing(30),
-        paddingHorizontal: responsiveSpacing(20),
-      }
-    ]}>
-      {libraryStats.map((stat, index) => (
-        <View key={index} style={styles.statCard}>
-          <Text style={[
-            styles.statIcon,
-            { fontSize: responsiveFontSize(30) }
-          ]}>
-            {stat.icon}
-          </Text>
-          <Text style={[
-            styles.statCount,
-            { fontSize: responsiveFontSize(24) }
-          ]}>
-            {stat.count}
-          </Text>
-          <Text style={[
-            styles.statLabel,
-            { fontSize: responsiveFontSize(12) }
-          ]}>
-            {stat.label}
-          </Text>
-        </View>
-      ))}
-    </View>
-  );
-
-  const renderWelcomeSection = () => (
-    <View style={[
-      styles.welcomeSection,
-      {
-        paddingHorizontal: responsiveSpacing(20),
-        paddingVertical: responsiveSpacing(30),
-      }
-    ]}>
-      <View style={styles.welcomeContent}>
-        <Text style={[
-          styles.welcomeTitle,
-          {
-            fontSize: responsiveFontSize(22),
-            lineHeight: responsiveFontSize(28),
-            marginBottom: responsiveSpacing(20),
-          }
-        ]}>
-          WELCOME TO{'\n'}
-          <Text style={[
-            styles.highlightText,
-            { fontSize: responsiveFontSize(24) }
-          ]}>
-            DR. RIZVI DIGITAL LIBRARY
-          </Text>
-        </Text>
-        <Text style={[
-          styles.welcomeDescription,
-          {
-            fontSize: responsiveFontSize(15),
-            lineHeight: responsiveFontSize(24),
-            marginBottom: responsiveSpacing(25),
-          }
-        ]}>
-          Our library is the heart of our institution. It was established in the year 1985. The library is 
-          well ventilated with a big reading room for study activities, and is situated on the 5th floor.{'\n\n'}
-          It is spread over an area of 1880 sq.ft. We strive to give the right information to the right 
-          users at the right time. Our library is key resource of information for the academic community.
-        </Text>
-      </View>
-      
-      <View style={[
-        styles.libraryImageContainer,
-        { height: isSmallDevice ? 150 : 200 }
-      ]}>
-        <Image
-          source={require('../../assets/images/libraryimage.jpg')}
-          style={styles.libraryDisplayImage}
-          resizeMode="cover"
-          onError={(error) => console.log('Library display image load error:', error.nativeEvent.error)}
-        />
-        <View style={[
-          styles.imageOverlay,
-          {
-            paddingVertical: responsiveSpacing(15),
-            paddingHorizontal: responsiveSpacing(20),
-          }
-        ]}>
-          <Text style={[
-            styles.imageOverlayText,
-            { fontSize: responsiveFontSize(18) }
-          ]}>
-            Digital Library
-          </Text>
-        </View>
-      </View>
-      
-      {/* Announcement bar */}
-      {renderAnnouncementBar()}
-    </View>
-  );
-
-  const renderServices = () => (
-    <View style={[
-      styles.servicesContainer,
-      { paddingVertical: responsiveSpacing(30) }
-    ]}>
-      <Text style={[
-        styles.servicesTitle,
-        {
-          fontSize: responsiveFontSize(24),
-          marginBottom: responsiveSpacing(30),
-        }
-      ]}>
-        Our Services
-      </Text>
-      <View style={[
-        styles.servicesGrid,
-        {
-          paddingHorizontal: responsiveSpacing(20),
-        }
-      ]}>
-        {serviceCategories.map((service, index) => (
-          <TouchableOpacity 
-            key={index} 
-            style={[
-              styles.serviceCard,
-              { 
-                width: serviceCardWidth,
-                padding: responsiveSpacing(20),
-                marginBottom: responsiveSpacing(20),
-              }
-            ]}
-            activeOpacity={0.8}
-          >
-            <Text style={[
-              styles.serviceIcon,
-              { fontSize: responsiveFontSize(40) }
-            ]}>
-              {service.icon}
-            </Text>
-            <Text style={[
-              styles.serviceTitle,
-              {
-                fontSize: responsiveFontSize(16),
-                marginBottom: responsiveSpacing(10),
-              }
-            ]}>
-              {service.title}
-            </Text>
-            <Text style={[
-              styles.serviceDescription,
-              {
-                fontSize: responsiveFontSize(12),
-                lineHeight: responsiveFontSize(16),
-              }
-            ]}>
-              {service.description}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-    </View>
-  );
+  }, [scrollX, announcementText.length]);
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#fff" barStyle="dark-content" />
-      <ScrollView 
-        style={styles.scrollView} 
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+      <StatusBar barStyle="light-content" />
+      
+      <LinearGradient
+        colors={['#0a0a1e', '#1a1a3e', '#0f1847', '#0a0a1e']}
+        style={styles.gradient}
       >
-        {renderHeroSection()}
-        {renderStats()}
-        {renderWelcomeSection()}
-        {renderServices()}
-      </ScrollView>
+        <ScrollView 
+          style={styles.scrollView} 
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Announcement Bar */}
+          <View style={styles.announcementContainer}>
+            <View style={styles.announcementWrapper}>
+              <Animated.Text
+                numberOfLines={1}
+                style={[
+                  styles.announcementText,
+                  {
+                    transform: [{ translateX: scrollX }],
+                  },
+                ]}
+              >
+                {announcementText}
+              </Animated.Text>
+            </View>
+          </View>
+
+          {/* Hero Section */}
+          <View style={styles.heroSection}>
+            {/* Floating Book Icon */}
+            <Animated.View 
+              style={[
+                styles.bookIconContainer,
+                { transform: [{ translateY: floatAnim }, { scale: pulseAnim }] }
+              ]}
+            >
+              <LinearGradient
+                colors={['#3b82f6', '#06b6d4']}
+                style={styles.bookIconGradient}
+              >
+                <Text style={styles.bookIcon}>📚</Text>
+              </LinearGradient>
+              {/* Orbiting dots */}
+              <View style={[styles.orbitDot, styles.orbitDot1]} />
+              <View style={[styles.orbitDot, styles.orbitDot2]} />
+            </Animated.View>
+
+            {/* Main Title */}
+            <Text style={styles.welcomeText}>WELCOME TO</Text>
+            
+            <LinearGradient
+              colors={['#22d3ee', '#3b82f6']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.titleGradient}
+            >
+              <Text style={styles.mainTitle}>DR. RIZVI</Text>
+            </LinearGradient>
+
+            <LinearGradient
+              colors={['#60a5fa', '#22d3ee']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.subtitleGradient}
+            >
+              <Text style={styles.subtitle}>DIGITAL LIBRARY</Text>
+            </LinearGradient>
+
+            {/* Description Card */}
+            <View style={styles.descriptionCard}>
+              <LinearGradient
+                colors={['rgba(59, 130, 246, 0.1)', 'rgba(6, 182, 212, 0.1)']}
+                style={styles.descriptionGradient}
+              >
+                <Text style={styles.descriptionText}>
+                  Our library is the heart of our institution. Established in 1985, it spans 1880 sq.ft on the 5th floor with a spacious reading room.
+                </Text>
+                <Text style={[styles.descriptionText, { marginTop: 15 }]}>
+                  We deliver the right information to the right users at the right time. Your key resource for academic excellence.
+                </Text>
+              </LinearGradient>
+            </View>
+
+            {/* CTA Button */}
+            <TouchableOpacity activeOpacity={0.8}>
+              <LinearGradient
+                colors={['#06b6d4', '#3b82f6']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.ctaButton}
+              >
+                <Text style={styles.ctaIcon}>✨</Text>
+                <Text style={styles.ctaText}>Explore Digital Collection</Text>
+                <Text style={styles.ctaIcon}>✨</Text>
+              </LinearGradient>
+            </TouchableOpacity>
+          </View>
+
+          {/* Service Categories Grid */}
+          <View style={styles.servicesContainer}>
+            {serviceCategories.map((service, index) => (
+              <View key={index} style={styles.serviceCardWrapper}>
+                <LinearGradient
+                  colors={['rgba(59, 130, 246, 0.15)', 'rgba(6, 182, 212, 0.15)']}
+                  style={styles.serviceCard}
+                >
+                  <Text style={styles.serviceIcon}>{service.icon}</Text>
+                  <Text style={styles.serviceTitle}>{service.title}</Text>
+                  <Text style={styles.serviceDescription}>{service.description}</Text>
+                </LinearGradient>
+              </View>
+            ))}
+          </View>
+
+          {/* Stats Section */}
+          <View style={styles.statsContainer}>
+            <LinearGradient
+              colors={['rgba(59, 130, 246, 0.2)', 'rgba(6, 182, 212, 0.2)']}
+              style={styles.statCard}
+            >
+              <Text style={styles.statNumber}>17748</Text>
+              <Text style={styles.statLabel}>Digital Books</Text>
+            </LinearGradient>
+
+            <LinearGradient
+              colors={['rgba(6, 182, 212, 0.2)', 'rgba(59, 130, 246, 0.2)']}
+              style={styles.statCard}
+            >
+              <Text style={styles.statNumber}>17</Text>
+              <Text style={styles.statLabel}>E-Books</Text>
+            </LinearGradient>
+
+            <LinearGradient
+              colors={['rgba(59, 130, 246, 0.2)', 'rgba(6, 182, 212, 0.2)']}
+              style={styles.statCard}
+            >
+              <Text style={styles.statNumber}>14</Text>
+              <Text style={styles.statLabel}>Magazines</Text>
+            </LinearGradient>
+          </View>
+        </ScrollView>
+      </LinearGradient>
     </SafeAreaView>
   );
 };
@@ -376,20 +285,20 @@ const ExploreScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#0a0a1e',
+  },
+  gradient: {
+    flex: 1,
   },
   scrollView: {
     flex: 1,
   },
-  scrollContent: {
-    flexGrow: 1,
-  },
-  // Announcement bar styles
+  // Announcement Bar - Updated to match the second code
   announcementContainer: {
     backgroundColor: '#2196f3',
+    height: 40,
     overflow: 'hidden',
     justifyContent: 'center',
-    marginTop: 20,
   },
   announcementWrapper: {
     flex: 1,
@@ -397,145 +306,191 @@ const styles = StyleSheet.create({
   },
   announcementText: {
     color: '#ffffff',
+    fontSize: 14,
     fontWeight: '500',
     paddingVertical: 10,
     textAlign: 'left',
     position: 'absolute',
   },
+  // Hero Section
   heroSection: {
-    position: 'relative',
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
-  },
-  heroOverlay: {
-    position: 'absolute',
-    bottom: 20,
-    right: 20,
-  },
-  specialFeaturesButton: {
-    backgroundColor: '#f44336',
-    borderRadius: 25,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-  },
-  specialFeaturesText: {
-    color: '#fff',
-    textAlign: 'center',
-  },
-  knowYourLibrary: {
-    color: '#fff',
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  statsContainer: {
-    flexDirection: 'row',
-    backgroundColor: '#fff',
-    justifyContent: 'space-around',
-    elevation: 1,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-  },
-  statCard: {
     alignItems: 'center',
-    flex: 1,
+    paddingVertical: 50,
+    paddingHorizontal: 20,
   },
-  statIcon: {
+  bookIconContainer: {
+    marginBottom: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bookIconGradient: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#3b82f6',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.8,
+    shadowRadius: 30,
+    elevation: 20,
+  },
+  bookIcon: {
+    fontSize: 70,
+  },
+  orbitDot: {
+    position: 'absolute',
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: '#22d3ee',
+  },
+  orbitDot1: {
+    top: -8,
+    right: -8,
+  },
+  orbitDot2: {
+    bottom: -8,
+    left: -8,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#60a5fa',
+  },
+  welcomeText: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#60a5fa',
+    marginBottom: 10,
+    letterSpacing: 2,
+  },
+  titleGradient: {
+    paddingHorizontal: 20,
+    paddingVertical: 5,
+    borderRadius: 10,
     marginBottom: 10,
   },
-  statCount: {
-    fontWeight: 'bold',
-    color: '#333',
+  mainTitle: {
+    fontSize: 48,
+    fontWeight: '900',
+    color: '#ffffff',
+    textAlign: 'center',
+    letterSpacing: 3,
   },
-  statLabel: {
-    color: '#666',
-    marginTop: 5,
+  subtitleGradient: {
+    paddingHorizontal: 20,
+    paddingVertical: 5,
+    borderRadius: 10,
+    marginBottom: 30,
+  },
+  subtitle: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    textAlign: 'center',
+    letterSpacing: 1,
+  },
+  descriptionCard: {
+    width: '100%',
+    marginBottom: 30,
+  },
+  descriptionGradient: {
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(59, 130, 246, 0.3)',
+    padding: 25,
+  },
+  descriptionText: {
+    fontSize: 16,
+    color: '#bfdbfe',
+    lineHeight: 24,
     textAlign: 'center',
   },
-  welcomeSection: {
-    flexDirection: 'column',
-    backgroundColor: '#fff',
+  ctaButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 30,
+    paddingVertical: 15,
+    borderRadius: 30,
+    shadowColor: '#06b6d4',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.5,
+    shadowRadius: 20,
+    elevation: 10,
   },
-  welcomeContent: {
-    width: '100%',
+  ctaIcon: {
+    fontSize: 20,
   },
-  welcomeTitle: {
-    fontWeight: 'bold',
-    color: '#333',
+  ctaText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#ffffff',
+    marginHorizontal: 10,
   },
-  highlightText: {
-    color: '#00bcd4',
-  },
-  welcomeDescription: {
-    color: '#666',
-    textAlign: 'justify',
-  },
-  libraryImageContainer: {
-    width: '100%',
-    borderRadius: 15,
-    overflow: 'hidden',
-    position: 'relative',
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-  },
-  libraryDisplayImage: {
-    width: '100%',
-    height: '100%',
-  },
-  imageOverlay: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: 'rgba(0, 188, 212, 0.8)',
-  },
-  imageOverlayText: {
-    color: '#fff',
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
+  // Services Section
   servicesContainer: {
-    backgroundColor: '#f8f9fa',
-  },
-  servicesTitle: {
-    fontWeight: 'bold',
-    color: '#333',
-    textAlign: 'center',
-  },
-  servicesGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    marginTop: 20,
+    marginBottom: 30,
+  },
+  serviceCardWrapper: {
+    width: '48%',
+    marginBottom: 20,
   },
   serviceCard: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    alignItems: 'center',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(59, 130, 246, 0.3)',
+    padding: 20,
+    minHeight: 220,
   },
   serviceIcon: {
+    fontSize: 48,
     marginBottom: 15,
+    textAlign: 'center',
   },
   serviceTitle: {
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: '#ffffff',
+    marginBottom: 10,
     textAlign: 'center',
   },
   serviceDescription: {
-    color: '#666',
+    fontSize: 12,
+    color: '#93c5fd',
+    textAlign: 'center',
+    lineHeight: 18,
+  },
+  // Stats Section
+  statsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    marginBottom: 40,
+  },
+  statCard: {
+    flex: 1,
+    marginHorizontal: 5,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(59, 130, 246, 0.3)',
+    padding: 20,
+    alignItems: 'center',
+  },
+  statNumber: {
+    fontSize: 36,
+    fontWeight: '900',
+    color: '#22d3ee',
+    marginBottom: 5,
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#93c5fd',
+    fontWeight: '600',
     textAlign: 'center',
   },
 });
