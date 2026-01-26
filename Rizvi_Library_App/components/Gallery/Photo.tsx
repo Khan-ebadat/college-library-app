@@ -10,6 +10,7 @@ import {
   SafeAreaView,
   Animated,
   useWindowDimensions,
+  Dimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -21,27 +22,20 @@ interface Photo {
   location: string;
   speaker?: string;
 }
+
 type PhotoCategory = {
   id: string;
   title: string;
   photos: Photo[];
 };
-type ExpandedSections = {
-    [key: string]: boolean;
-  };
 
 const Photos = () => {
   const { width: windowWidth } = useWindowDimensions();
   const [selectedImage, setSelectedImage] = useState<Photo | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
-  const [expandedSections, setExpandedSections] = useState<ExpandedSections>({
-    inauguration: true,
-    events: false,
-    workshops: false,
-  });
 
   // Grouped photos data based on your image
-  const photoCategories :PhotoCategory[] = [
+  const photoCategories: PhotoCategory[] = [
     {
       id: 'inauguration',
       title: 'Inauguration Ceremony of Dr. Rizvi Digital Library',
@@ -126,15 +120,10 @@ const Photos = () => {
     }
   ];
 
-  
-  const toggleSection = (sectionId: string): void => {
-    setExpandedSections(prev => ({
-      ...prev,
-      [sectionId]: !prev[sectionId]
-    }));
-  };
+  // Flatten all photos into a single array
+  const allPhotos = photoCategories.flatMap(category => category.photos);
 
-  const handleImagePress = (photo :Photo) => {
+  const handleImagePress = (photo: Photo) => {
     setSelectedImage(photo);
     setModalVisible(true);
   };
@@ -154,7 +143,7 @@ const Photos = () => {
   const columns = getColumns();
   const itemWidth = (windowWidth - 40) / columns;
 
-  const renderPhotoItem = (photo :Photo) => (
+  const renderPhotoItem = (photo: Photo) => (
     <TouchableOpacity
       key={photo.id}
       style={[styles.photoItem, { width: itemWidth }]}
@@ -189,35 +178,6 @@ const Photos = () => {
     </TouchableOpacity>
   );
 
-  const renderSection = (category: PhotoCategory) => {
-    const isExpanded = expandedSections[category.id];
-    
-    return (
-      <View key={category.id} style={styles.section}>
-        <TouchableOpacity
-          style={styles.sectionHeader}
-          onPress={() => toggleSection(category.id)}
-          activeOpacity={0.7}
-        >
-          <Text style={styles.sectionTitle}>{category.title}</Text>
-          <Ionicons
-            name={isExpanded ? "chevron-up" : "chevron-down"}
-            size={20}
-            color="#3498db"
-          />
-        </TouchableOpacity>
-        
-        {isExpanded && (
-          <Animated.View style={styles.sectionContent}>
-            <View style={styles.photosGrid}>
-              {category.photos.map((photo: Photo) => renderPhotoItem(photo))}
-            </View>
-          </Animated.View>
-        )}
-      </View>
-    );
-  };
-
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
@@ -233,9 +193,11 @@ const Photos = () => {
           <Text style={styles.breadcrumbActive}>Photos</Text>
         </View>
 
-        {/* Main Content */}
+        {/* Main Content - Just Photos Grid */}
         <View style={styles.content}>
-          {photoCategories.map(category => renderSection(category))}
+          <View style={styles.photosGrid}>
+            {allPhotos.map((photo: Photo) => renderPhotoItem(photo))}
+          </View>
         </View>
       </ScrollView>
 
@@ -327,36 +289,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   content: {
-    padding: 15,
-  },
-  section: {
-    backgroundColor: '#ffffff',
-    borderRadius: 8,
-    marginBottom: 15,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
-    overflow: 'hidden',
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 20,
-    backgroundColor: '#f8f9fa',
-    borderBottomWidth: 1,
-    borderBottomColor: '#e9ecef',
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#2c3e50',
-    flex: 1,
-    marginRight: 10,
-  },
-  sectionContent: {
     padding: 15,
   },
   photosGrid: {

@@ -59,64 +59,64 @@ const Header = ({ activeTab, setActiveTab, onNavigate }: HeaderProps) => {
   const [secondLevelMenu, setSecondLevelMenu] = useState<SubmenuItem | null>(null);
 
   const navigationItems: NavigationItem[] = [
-    { 
-      id: 'HOME', 
-      label: 'HOME', 
-      route: '/', 
-      icon: <MaterialIcons name="home" size={24} color="#333" /> 
+    {
+      id: 'HOME',
+      label: 'HOME',
+      route: '/',
+      icon: <MaterialIcons name="home" size={24} color="#333" />
     },
     {
       id: 'ABOUT_US',
       label: 'ABOUT US',
       icon: <Ionicons name="information-circle-outline" size={24} color="#333" />,
       submenu: [
-        { 
-          id: 'about-library', 
-          label: 'Dr. Rizvi Digital Library', 
-          route: '/ourlibrary/page', 
-          icon: <MaterialIcons name="library-books" size={20} color="#333" /> 
+        {
+          id: 'about-library',
+          label: 'Dr. Rizvi Digital Library',
+          route: '/ourlibrary/page',
+          icon: <MaterialIcons name="library-books" size={20} color="#333" />
         },
-        { 
-          id: 'using-library', 
-          label: 'Using The Library', 
-          route: '/usinglibrary/page', 
-          icon: <FontAwesome5 name="book-reader" size={20} color="#333" /> 
+        {
+          id: 'using-library',
+          label: 'Using The Library',
+          route: '/usinglibrary/page',
+          icon: <FontAwesome5 name="book-reader" size={20} color="#333" />
         },
-        { 
-          id: 'facilities', 
-          label: 'Facilities & Services', 
-          route: '/facilities/page', 
-          icon: <MaterialIcons name="business-center" size={20} color="#333" /> 
+        {
+          id: 'facilities',
+          label: 'Facilities & Services',
+          route: '/facilities/page',
+          icon: <MaterialIcons name="business-center" size={20} color="#333" />
         },
-        { 
-          id: 'president-message', 
-          label: "President's Message", 
-          route: '/president/page', 
-          icon: <MaterialCommunityIcons name="message-text-outline" size={20} color="#333" /> 
+        {
+          id: 'president-message',
+          label: "President's Message",
+          route: '/president/page',
+          icon: <MaterialCommunityIcons name="message-text-outline" size={20} color="#333" />
         },
-        { 
-          id: 'director-message', 
-          label: "Director's Message", 
-          route: '/director/page', 
-          icon: <MaterialCommunityIcons name="message-text-outline" size={20} color="#333" /> 
+        {
+          id: 'director-message',
+          label: "Director's Message",
+          route: '/director/page',
+          icon: <MaterialCommunityIcons name="message-text-outline" size={20} color="#333" />
         },
-        { 
-          id: 'staff', 
-          label: 'Staff', 
-          route: '/staff/page', 
-          icon: <FontAwesome5 name="users" size={20} color="#333" /> 
+        {
+          id: 'staff',
+          label: 'Staff',
+          route: '/staff/page',
+          icon: <FontAwesome5 name="users" size={20} color="#333" />
         },
-        { 
-          id: 'notices', 
-          label: 'Notices', 
-          route: '/notices/page', 
-          icon: <MaterialIcons name="notifications" size={20} color="#333" /> 
+        {
+          id: 'notices',
+          label: 'Notices',
+          route: '/notices/page',
+          icon: <MaterialIcons name="notifications" size={20} color="#333" />
         },
-        { 
-          id: 'contact', 
-          label: 'Contact Us', 
-          route: '/contactus/page', 
-          icon: <Feather name="phone" size={20} color="#333" /> 
+        {
+          id: 'contact',
+          label: 'Contact Us',
+          route: '/contactus/page',
+          icon: <Feather name="phone" size={20} color="#333" />
         },
       ],
     },
@@ -125,128 +125,128 @@ const Header = ({ activeTab, setActiveTab, onNavigate }: HeaderProps) => {
       label: 'RESOURCES',
       icon: <MaterialCommunityIcons name="bookshelf" size={24} color="#333" />,
       submenu: [
-        { 
-          id: 'e-resources', 
+        {
+          id: 'e-resources',
           label: 'E-Resources',
           icon: <MaterialIcons name="computer" size={20} color="#333" />,
           submenu: [
-            { 
-              id: 'nlist', 
-              label: 'NLIST', 
-              route: 'https://nlist.inflibnet.ac.in/', 
-              icon: <MaterialIcons name="list-alt" size={18} color="#333" /> 
+            {
+              id: 'nlist',
+              label: 'NLIST',
+              route: 'https://nlist.inflibnet.ac.in/',
+              icon: <MaterialIcons name="list-alt" size={18} color="#333" />
             },
-            { 
-              id: 'ndl', 
-              label: 'NDL', 
-              route: 'https://ndl.iitkgp.ac.in/', 
-              icon: <MaterialIcons name="library-books" size={18} color="#333" /> 
+            {
+              id: 'ndl',
+              label: 'NDL',
+              route: 'https://ndl.iitkgp.ac.in/',
+              icon: <MaterialIcons name="library-books" size={18} color="#333" />
             },
-            { 
-              id: 'delnet', 
-              label: 'DELNET', 
-              route: 'https://www.delnet.in/', 
-              icon: <Entypo name="network" size={18} color="#333" /> 
+            {
+              id: 'delnet',
+              label: 'DELNET',
+              route: 'https://www.delnet.in/',
+              icon: <Entypo name="network" size={18} color="#333" />
             },
-            { 
-              id: 'international-journal', 
-              label: 'International Journal', 
-              route: 'https://internationaljournalofresearch.co.in/journal-issues', 
-              icon: <MaterialIcons name="import-contacts" size={18} color="#333" /> 
+            {
+              id: 'international-journal',
+              label: 'International Journal',
+              route: 'https://internationaljournalofresearch.co.in/journal-issues',
+              icon: <MaterialIcons name="import-contacts" size={18} color="#333" />
             },
-            { 
-              id: 'american-library', 
-              label: 'American Library', 
-              route: 'https://americanspacesindia.on.worldcat.org/discovery', 
-              icon: <FontAwesome5 name="university" size={18} color="#333" /> 
+            {
+              id: 'american-library',
+              label: 'American Library',
+              route: 'https://americanspacesindia.on.worldcat.org/discovery',
+              icon: <FontAwesome5 name="university" size={18} color="#333" />
             },
-            { 
-              id: 'ig-library', 
-              label: 'IG Library', 
-              route: 'https://portal.igpublish.com/', 
-              icon: <MaterialIcons name="book" size={18} color="#333" /> 
+            {
+              id: 'ig-library',
+              label: 'IG Library',
+              route: 'https://portal.igpublish.com/',
+              icon: <MaterialIcons name="book" size={18} color="#333" />
             },
-            { 
-              id: 'useful-links', 
-              label: 'Useful Links', 
-              route: '/userfulllinks/page', 
-              icon: <Feather name="link" size={18} color="#333" /> 
+            {
+              id: 'useful-links',
+              label: 'Useful Links',
+              route: '/userfulllinks/page',
+              icon: <Feather name="link" size={18} color="#333" />
             },
           ]
         },
-        { 
-          id: 'services', 
+        {
+          id: 'services',
           label: 'Services',
           icon: <MaterialIcons name="build" size={20} color="#333" />,
           submenu: [
-            { 
-              id: 'question-papers', 
-              label: 'Question Papers', 
-              route: '/questionpaper/page', 
-              icon: <MaterialIcons name="assignment" size={18} color="#333" /> 
+            {
+              id: 'question-papers',
+              label: 'Question Papers',
+              route: '/questionpaper/page',
+              icon: <MaterialIcons name="assignment" size={18} color="#333" />
             },
-            { 
-              id: 'newspaper-articles', 
-              label: 'Newspaper Articles', 
-              route: '/newspaper/page', 
-              icon: <MaterialIcons name="article" size={18} color="#333" /> 
+            {
+              id: 'newspaper-articles',
+              label: 'Newspaper Articles',
+              route: '/newspaper/page',
+              icon: <MaterialIcons name="article" size={18} color="#333" />
             },
-            { 
-              id: 'latest-books', 
-              label: 'Latest Books', 
-              route: '/latestbook/page', 
-              icon: <MaterialIcons name="auto-stories" size={18} color="#333" /> 
+            {
+              id: 'latest-books',
+              label: 'Latest Books',
+              route: '/latestbook/page',
+              icon: <MaterialIcons name="auto-stories" size={18} color="#333" />
             },
-            { 
-              id: 'careers-employment', 
-              label: 'Careers & Jobs', 
-              route: '/career/page', 
-              icon: <MaterialIcons name="work" size={18} color="#333" /> 
+            {
+              id: 'careers-employment',
+              label: 'Careers & Jobs',
+              route: '/career/page',
+              icon: <MaterialIcons name="work" size={18} color="#333" />
             },
           ]
         },
-        { 
-          id: 'online-teaching', 
-          label: 'Online Teaching', 
-          route: '/onlineteaching/page', 
-          icon: <MaterialIcons name="school" size={20} color="#333" /> 
+        {
+          id: 'online-teaching',
+          label: 'Online Teaching',
+          route: '/onlineteaching/page',
+          icon: <MaterialIcons name="school" size={20} color="#333" />
         },
-        { 
-          id: 'book-review', 
-          label: 'Book Review', 
-          route: '/bookreview/page', 
-          icon: <FontAwesome name="star" size={20} color="#333" /> 
+        {
+          id: 'book-review',
+          label: 'Book Review',
+          route: '/bookreview/page',
+          icon: <FontAwesome name="star" size={20} color="#333" />
         },
       ],
     },
-    { 
-      id: 'WEB_OPAC', 
-      label: 'WEB OPAC', 
-      route: 'http://49.248.73.38/w27/', 
-      icon: <AntDesign name="search1" size={24} color="#333" /> 
+    {
+      id: 'WEB_OPAC',
+      label: 'WEB OPAC',
+      route: 'http://49.248.73.38/w27/',
+      icon: <AntDesign name="search" size={24} color="#333" />
     },
-    { 
-      id: 'E_CONTENT', 
-      label: 'E-CONTENT', 
-      route: 'econtent/page', 
-      icon: <MaterialIcons name="description" size={24} color="#333" /> 
+    {
+      id: 'E_CONTENT',
+      label: 'E-CONTENT',
+      route: 'econtent/page',
+      icon: <MaterialIcons name="description" size={24} color="#333" />
     },
     {
       id: 'SWAYAM',
       label: 'SWAYAM',
       icon: <MaterialIcons name="school" size={24} color="#333" />,
       submenu: [
-        { 
-          id: 'swayam-nptel', 
-          label: 'Swayam - NPTEL', 
-          route: 'https://www.rizvicollege.edu.in/swayam.html', 
-          icon: <MaterialIcons name="menu-book" size={20} color="#333" /> 
+        {
+          id: 'swayam-nptel',
+          label: 'Swayam - NPTEL',
+          route: 'https://www.rizvicollege.edu.in/swayam.html',
+          icon: <MaterialIcons name="menu-book" size={20} color="#333" />
         },
-        { 
-          id: 'registration', 
-          label: 'Registration', 
-          route: 'https://www.librarydrdl.com/pdf/SWAYAM%20REGISTRATION%20PROCEDURE.pdf', 
-          icon: <MaterialIcons name="how-to-reg" size={20} color="#333" /> 
+        {
+          id: 'registration',
+          label: 'Registration',
+          route: 'https://www.librarydrdl.com/pdf/SWAYAM%20REGISTRATION%20PROCEDURE.pdf',
+          icon: <MaterialIcons name="how-to-reg" size={20} color="#333" />
         },
       ],
     },
@@ -255,25 +255,25 @@ const Header = ({ activeTab, setActiveTab, onNavigate }: HeaderProps) => {
       label: 'GALLERY',
       icon: <MaterialIcons name="photo-library" size={24} color="#333" />,
       submenu: [
-        { 
-          id: 'events', 
-          label: 'Events', 
-          route: '/galleryevent/page', 
-          icon: <MaterialIcons name="event" size={20} color="#333" /> 
+        {
+          id: 'events',
+          label: 'Events',
+          route: '/galleryevent/page',
+          icon: <MaterialIcons name="event" size={20} color="#333" />
         },
-        { 
-          id: 'photos', 
-          label: 'Photos', 
-          route: '/galleryphoto/page', 
-          icon: <MaterialIcons name="photo" size={20} color="#333" /> 
+        {
+          id: 'photos',
+          label: 'Photos',
+          route: '/galleryphoto/page',
+          icon: <MaterialIcons name="photo" size={20} color="#333" />
         },
       ],
     },
-    { 
-      id: 'RESOURCE_CENTER', 
-      label: 'RESOURCE CENTER', 
-      route: 'https://www.librarydrdl.com/pdf/Special.pdf', 
-      icon: <MaterialIcons name="folder-special" size={24} color="#333" /> 
+    {
+      id: 'RESOURCE_CENTER',
+      label: 'RESOURCE CENTER',
+      route: 'https://www.librarydrdl.com/pdf/Special.pdf',
+      icon: <MaterialIcons name="folder-special" size={24} color="#333" />
     },
   ];
 
@@ -349,17 +349,16 @@ const Header = ({ activeTab, setActiveTab, onNavigate }: HeaderProps) => {
           </View>
 
           <View style={styles.titleContainer}>
-            <Text style={styles.headerTitle}>Dr. Rizvi Digital Library</Text>
-            <Text style={styles.headerSubtitle}>
-              and Resource Centre for Specially Abled
+            <Text style={styles.headerTitle}>Dr. Rizvi Digital Library
+              & Resource Centre for Specially Abled
             </Text>
           </View>
 
           {/* RIGHT LOGO */}
-          <View style={styles.logoContainer}>
+          <View style={styles.rightLogoContainer}>
             <Image
               source={require('../../assets/images/rizvi-educational-society-logo.png')}
-              style={styles.logo}
+              style={styles.rightLogo}
               resizeMode="contain"
               onError={(error) => console.log('Logo load error:', error.nativeEvent.error)}
             />
@@ -376,7 +375,7 @@ const Header = ({ activeTab, setActiveTab, onNavigate }: HeaderProps) => {
           {navigationItems.map((item) => {
             const isActive = activeTab === item.id || firstLevelMenu?.id === item.id;
             const iconColor = isActive ? '#00bcd4' : '#333';
-            
+
             return (
               <TouchableOpacity
                 key={item.id}
@@ -433,7 +432,7 @@ const Header = ({ activeTab, setActiveTab, onNavigate }: HeaderProps) => {
             {firstLevelMenu.submenu?.map((subItem, index) => {
               const isActive = activeTab === `${firstLevelMenu.id}_${subItem.id}` || secondLevelMenu?.id === subItem.id;
               const iconColor = isActive ? '#00bcd4' : '#333';
-              
+
               return (
                 <TouchableOpacity
                   key={index}
@@ -488,7 +487,7 @@ const Header = ({ activeTab, setActiveTab, onNavigate }: HeaderProps) => {
             {secondLevelMenu.submenu?.map((nestedItem, index) => {
               const isActive = activeTab === `${firstLevelMenu.id}_${secondLevelMenu.id}_${nestedItem.id}`;
               const iconColor = isActive ? '#00838f' : '#333';
-              
+
               return (
                 <TouchableOpacity
                   key={index}
@@ -559,16 +558,17 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
   },
   headerTitle: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: 'bold',
     color: '#00bcd4',
     textAlign: 'center',
   },
   headerSubtitle: {
-    fontSize: 14,
+    fontSize: 17,
     color: '#00bcd4',
     textAlign: 'center',
     marginTop: 2,
+    fontWeight: '700',
   },
   navigationScroll: {
     borderTopWidth: 1,
@@ -804,6 +804,19 @@ const styles = StyleSheet.create({
     color: '#00838f',
     fontWeight: '700',
   },
+  rightLogoContainer: {
+  width: 70,
+  height: 60,
+  alignItems: 'center',
+  justifyContent: 'center',
+  overflow: 'hidden', // ✅ keeps it inside frame
+},
+
+rightLogo: {
+  width: 100,
+  height: 100,
+  marginRight: 20,
+},
 });
 
 export default Header;
