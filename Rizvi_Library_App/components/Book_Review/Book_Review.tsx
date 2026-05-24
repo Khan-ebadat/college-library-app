@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ImageSourcePropType } from 'react-native';
 
 interface Book {
   id: number;
@@ -17,7 +18,7 @@ interface Book {
   subtitle?: string;
   author?: string;
   edition?: string;
-  image: string;
+  image: ImageSourcePropType; // Use ImageSourcePropType for require() images
   url: string;
 }
 
@@ -56,7 +57,7 @@ const BookReview = () => {
       id: 1,
       title: 'THE POWER OF YOUR SUBCONSCIOUS MIND',
       author: 'Manjushree Thapa',
-      image: 'https://via.placeholder.com/150x200/FF6B6B/ffffff?text=Subconscious',
+      image: require('../../assets/images/THE_POWER.jpg'),
       url: '#',
     },
     {
@@ -64,7 +65,7 @@ const BookReview = () => {
       title: '60 SECOND ORGANIZER',
       author: 'Jeff Davidson',
       edition: '2nd Edition',
-      image: 'https://via.placeholder.com/150x200/4ECDC4/ffffff?text=60+Second',
+      image: require('../../assets/images/60_second.jpg'),
       url: '#',
     },
     {
@@ -72,7 +73,7 @@ const BookReview = () => {
       title: 'SMALL STEP CAN CHANGE YOUR LIFE',
       subtitle: 'THE KAIZEN WAY',
       author: 'Robert Maurer, Ph.D.',
-      image: 'https://via.placeholder.com/150x200/45B7D1/ffffff?text=Kaizen',
+      image: require('../../assets/images/SMALL_STEP.jpg'),
       url: '#',
     },
     {
@@ -80,14 +81,14 @@ const BookReview = () => {
       title: 'INDRA NOOYI',
       subtitle: 'THE BIOGRAPHY',
       author: '',
-      image: 'https://via.placeholder.com/150x200/96CEB4/ffffff?text=Indra+Nooyi',
+      image: require('../../assets/images/INDIRA_NOOYI.jpg'),
       url: '#',
     },
     {
       id: 5,
       title: 'ANIMAL FARM',
       author: 'George Orwell',
-      image: 'https://via.placeholder.com/150x200/FFEAA7/333333?text=Animal+Farm',
+      image: require('../../assets/images/ANIMAL_FARM.jpg'),
       url: '#',
     },
     {
@@ -95,52 +96,52 @@ const BookReview = () => {
       title: 'IKIGAI',
       subtitle: 'The Japanese Secret to a Long and Happy Life',
       author: 'Hector Garcia and Francesc Miralles',
-      image: 'https://via.placeholder.com/150x200/DFE6E9/333333?text=Ikigai',
+      image: require('../../assets/images/IKIGAI.jpg'),
       url: '#',
     },
     {
       id: 7,
       title: 'THE POWER OF YOUR SUBCONSCIOUS',
       author: '',
-      image: 'https://via.placeholder.com/150x200/A29BFE/ffffff?text=Power+Subconscious',
+      image: require('../../assets/images/THE_POWER.jpg'),
       url: '#',
     },
-    {
-      id: 8,
-      title: '21 WAYS TO ACHIEVE LASTING HAPPINESS AND SUCCESS',
-      author: '',
-      image: 'https://via.placeholder.com/150x200/FD79A8/ffffff?text=21+Ways',
-      url: '#',
-    },
-    {
-      id: 9,
-      title: 'THE POWER OF SELF-DISCIPLINE',
-      author: '',
-      image: 'https://via.placeholder.com/150x200/FDCB6E/333333?text=Self-Discipline',
-      url: '#',
-    },
-    {
-      id: 10,
-      title: 'A BRIEF HISTORY OF HUMANKIND',
-      author: 'Yuval Noah Harari',
-      image: 'https://via.placeholder.com/150x200/6C5CE7/ffffff?text=History',
-      url: '#',
-    },
-    {
-      id: 11,
-      title: 'WHO MOVED MY CHEESE?',
-      subtitle: 'An Amazing Way to Deal With Change',
-      author: 'Spencer Johnson',
-      image: 'https://via.placeholder.com/150x200/E17055/ffffff?text=Cheese',
-      url: '#',
-    },
-    {
-      id: 12,
-      title: '21 GREAT WAYS TO STOP PROCRASTINATING',
-      author: '',
-      image: 'https://via.placeholder.com/150x200/00B894/ffffff?text=Procrastinating',
-      url: '#',
-    },
+    // {
+    //   id: 8,
+    //   title: '21 WAYS TO ACHIEVE LASTING HAPPINESS AND SUCCESS',
+    //   author: '',
+    //   image: 'https://via.placeholder.com/150x200/FD79A8/ffffff?text=21+Ways',
+    //   url: '#',
+    // },
+    // {
+    //   id: 9,
+    //   title: 'THE POWER OF SELF-DISCIPLINE',
+    //   author: '',
+    //   image: 'https://via.placeholder.com/150x200/FDCB6E/333333?text=Self-Discipline',
+    //   url: '#',
+    // },
+    // {
+    //   id: 10,
+    //   title: 'A BRIEF HISTORY OF HUMANKIND',
+    //   author: 'Yuval Noah Harari',
+    //   image: 'https://via.placeholder.com/150x200/6C5CE7/ffffff?text=History',
+    //   url: '#',
+    // },
+    // {
+    //   id: 11,
+    //   title: 'WHO MOVED MY CHEESE?',
+    //   subtitle: 'An Amazing Way to Deal With Change',
+    //   author: 'Spencer Johnson',
+    //   image: 'https://via.placeholder.com/150x200/E17055/ffffff?text=Cheese',
+    //   url: '#',
+    // },
+    // {
+    //   id: 12,
+    //   title: '21 GREAT WAYS TO STOP PROCRASTINATING',
+    //   author: '',
+    //   image: 'https://via.placeholder.com/150x200/00B894/ffffff?text=Procrastinating',
+    //   url: '#',
+    // },
   ];
 
   const handleBookPress = useCallback((book :Book) => {
@@ -189,11 +190,11 @@ const BookReview = () => {
         activeOpacity={0.7}
       >
         <View style={[styles.bookImageContainer, dynamicStyles.bookImageContainer]}>
-          <Image
-            source={{ uri: book.image }}
-            style={styles.bookImage}
-            resizeMode="cover"
-          />
+        <Image
+  source={book.image}
+  style={styles.bookImage}
+  resizeMode="cover"
+/>
         </View>
         <View style={styles.bookInfo}>
           <Text style={[styles.bookTitle, dynamicStyles.bookTitle]} numberOfLines={2}>

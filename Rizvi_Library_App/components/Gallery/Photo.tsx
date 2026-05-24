@@ -17,7 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 interface Photo {
   id: number;
   title: string;
-  image: string;
+  image: any; // Use 'any' for require() images
   date: string;
   location: string;
   speaker?: string;
@@ -43,21 +43,21 @@ const Photos = () => {
         {
           id: 1,
           title: 'Inauguration Ceremony',
-          image: 'https://via.placeholder.com/300x200/3498db/ffffff?text=Inauguration+1',
+          image: require('../../assets/images/image1.jpg'),
           date: 'Wednesday, 15/10/2025 02:45 PM GMT +05:30',
           location: 'Rizvi Educational Complex, Off Carter Rd, Bandra West, Mumbai'
         },
         {
           id: 2,
           title: 'Library Opening',
-          image: 'https://via.placeholder.com/300x200/3498db/ffffff?text=Inauguration+2',
+          image: require('../../assets/images/image2.jpg'),
           date: 'Wednesday, 15/10/2025 10:26 AM GMT +05:30',
           location: 'Rizvi Educational Complex, Mumbai'
         },
         {
           id: 3,
           title: 'Ceremony Event',
-          image: 'https://via.placeholder.com/300x200/3498db/ffffff?text=Inauguration+3',
+          image: require('../../assets/images/image3.jpg'),
           date: 'Wednesday, 15/10/2025 07:17 AM GMT +05:30',
           location: 'Rizvi Complex, Bandra West'
         },
@@ -70,21 +70,21 @@ const Photos = () => {
         {
           id: 4,
           title: 'National Librarians Day',
-          image: 'https://via.placeholder.com/300x200/2ecc71/ffffff?text=Librarians+Day',
+          image: require('../../assets/images/event1.jpg'),
           date: 'Tuesday, 12th August 2025',
           location: 'Rizvi College'
         },
         {
           id: 5,
           title: 'Library Appreciation Day',
-          image: 'https://via.placeholder.com/300x200/2ecc71/ffffff?text=Appreciation+Day',
+          image: require('../../assets/images/event2.jpeg'),
           date: 'Recent Event',
           location: 'Rizvi College'
         },
         {
           id: 6,
           title: 'READ-REFLECT-REVIEW',
-          image: 'https://via.placeholder.com/300x200/2ecc71/ffffff?text=Read+Reflect',
+          image: require('../../assets/images/event3.jpeg'),
           date: 'Tuesday, 12th August 2025',
           location: 'Seminar Room'
         },
@@ -97,7 +97,7 @@ const Photos = () => {
         {
           id: 7,
           title: 'SWAYAM Online Courses Seminar',
-          image: 'https://via.placeholder.com/300x200/e74c3c/ffffff?text=SWAYAM',
+          image: require('../../assets/images/workshop1.jpg'),
           date: '28 July 2025 at 11:00 AM',
           location: 'Rizvi College',
           speaker: 'Speaker: Aved Pathan'
@@ -105,14 +105,14 @@ const Photos = () => {
         {
           id: 8,
           title: 'Community Talking Platform',
-          image: 'https://via.placeholder.com/300x200/e74c3c/ffffff?text=Community+Talk',
+          image: require('../../assets/images/workshop2.jpeg'),
           date: 'February 25',
           location: 'Auditorium'
         },
         {
           id: 9,
           title: 'Kitaab Been Inauguration',
-          image: 'https://via.placeholder.com/300x200/e74c3c/ffffff?text=Kitaab+Been',
+          image: require('../../assets/images/workshop3.jpeg'),
           date: 'Recent Event',
           location: 'Rizvi College'
         },
@@ -151,11 +151,11 @@ const Photos = () => {
       activeOpacity={0.8}
     >
       <View style={styles.photoContainer}>
-        <Image
-          source={{ uri: photo.image }}
-          style={styles.photoImage}
-          resizeMode="cover"
-        />
+       <Image
+  source={photo.image}
+  style={styles.photoImage}
+  resizeMode="cover"
+/>
         <View style={styles.photoOverlay}>
           <Text style={styles.photoTitle} numberOfLines={2}>
             {photo.title}
